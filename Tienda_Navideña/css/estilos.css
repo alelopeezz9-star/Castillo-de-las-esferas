@@ -1,0 +1,368 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7; 
+    color: #333;
+    line-height: 1.6;
+}
+
+.contenedor-principal {
+    display: flex;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    gap: 30px;
+}
+
+
+.header {
+    background-color: #C0392B; /* Rojo */
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.navbar {
+    background-color: #27AE60;
+    padding: 10px 0;
+}
+
+.navbar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar li {
+    margin: 0 15px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #1a7e44;
+    color: #F1C40F;
+}
+
+
+.contenido-seccion {
+    flex: 3;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+.carrusel {
+    display: flex;
+    overflow-x: scroll; 
+    scroll-snap-type: x mandatory;
+    margin-bottom: 30px;
+    border: 5px solid #F1C40F; 
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    height: 300px;
+}
+
+.carrusel-slide {
+    flex: 0 0 100%; 
+    scroll-snap-align: start;
+    max-height: 600px; 
+    overflow: hidden;
+}
+
+.carrusel-slide img {
+    width: 65%;
+    height: 100%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+
+}
+
+.frase-navideña {
+    font-style: italic;
+    font-size: 1.1em;
+    color: #C0392B;
+    border-left: 5px solid #F1C40F;
+    padding-left: 10px;
+}
+
+.lista-promos li {
+    color: #27AE60;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+
+.barra-lateral {
+    flex: 1; 
+    background-color: #fcfcfc;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+.barra-lateral h3 {
+    color: #C0392B;
+    border-bottom: 2px solid #F1C40F;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.aside-item {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px dashed #27AE60;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.aside-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+
+.grid-productos {
+    
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card-producto {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); 
+    transition: transform 0.3s;
+}
+
+.card-producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-producto img {
+    max-width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.card-producto .precio {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #C0392B;
+    margin: 10px 0;
+}
+
+.card-producto button {
+    background-color: #F1C40F; 
+    color: #333;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+#formulario-contacto label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #27AE60;
+}
+
+#formulario-contacto input,
+#formulario-contacto textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+#formulario-contacto button {
+    background-color: #F1C40F;
+    color: #333;
+    border: none;
+    padding: 15px 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#formulario-contacto button:hover {
+    background-color: #e0b40e;
+}
+
+.localstorage-status {
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #27AE60;
+    background-color: #e6f7ef;
+    border-radius: 5px;
+    color: #27AE60;
+}
+
+.whatsapp-icon {
+    max-width: 60px;
+    height: auto;
+    margin-top: 10px;
+}
+
+
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+.redes-sociales i {
+    color: #F1C40F; 
+    font-size: 28px;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.redes-sociales i:hover {
+    color: #C0392B;
+}
+
+
+@media (max-width: 992px) {
+    .contenedor-principal {
+        flex-direction: column; 
+    }
+
+    .contenido-seccion {
+        padding-right: 20px; 
+         text-align: center;
+    }
+
+    .barra-lateral {
+        margin: 20px 0;
+        padding: 15px;
+    }
+
+    .grid-productos {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 576px) {
+    .grid-productos {
+        grid-template-columns: 1fr; 
+    }
+    
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    .navbar li {
+        width: 100%;
+        text-align: center;
+    }
+}
+.logo-reducido{
+
+    width: 15%;
+}
+
+
+.mensaje-card-aside {
+    background-color: #f7fcf9; 
+    border: 1px solid #27AE60; 
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 12px;
+    font-size: 0.9em;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.mensaje-card-aside h4 {
+    color: #C0392B; 
+    border-bottom: 1px dashed #F1C40F;
+    padding-bottom: 5px;
+    margin: 0 0 5px 0;
+    font-size: 1em;
+}
+
+
+.mensaje-card-aside ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 5px 0;
+}
+
+.mensaje-card-aside li {
+    padding: 2px 0;
+    font-size: 0.9em;
+    color: #444;
+}
+
+
+.mensaje-resumen {
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px dotted #ccc;
+    font-size: 0.9em;
+}
+
+.fecha-aside {
+    font-style: italic;
+    color: #777;
+    font-size: 0.8em;
+    text-align: right;
+    margin: 5px 0 0;
+}
+
+.carruselin {
+  display: flex; 
+  
+  justify-content: center; 
+
+  align-items: center; 
+  
+  height: 300px; 
+}
+
+.c-item {
+    height: 100%;
+}

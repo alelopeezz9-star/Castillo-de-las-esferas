@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Castillo de la Esfera - Contacto</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header class="header">
+        <h1><img src="img/icono.png" alt="" class="logo">El Castillo de la Esfera</h1>
+        <p>"Desde el árbol, hasta el último detalle."</p>
+    </header>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html"> Inicio</a></li>
+            <li><a href="productos.html"> Productos</a></li>
+            <li><a href="contacto.html"> Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor-principal">
+        
+        <section class="contenido-seccion">
+            <h2>Contáctanos y Haz tu Pedido <img src="img/pedido.gif" alt="" class="logo-reducido"></h2>
+            <p>Déjanos tus datos y un mensaje. Tu información es guardada localmente en tu navegador.</p>
+            
+            <form id="formulario-contacto">
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" required>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono">
+
+                <label for="asunto">Asunto:</label>
+                <input type="text" id="asunto" name="asunto" required>
+
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+                <button type="submit">Enviar Mensaje</button>
+                <div id="mensaje-localstorage" class="localstorage-status"></div>
+            </form>
+            
+        </section>
+
+        <aside class="barra-lateral">
+            
+            <div class="aside-item">
+                <h3> Mensajes Guardados </h3>
+                <div id="datos-guardados" class="localstorage-display">
+                    <p>Cargando datos...</p>
+                </div>
+            </div>
+            <hr>
+
+            <div class="aside-item">
+                <h4>Horarios de Atención</h4>
+                <p>Lunes a Sábado: **10:00 AM - 8:00 PM**</p>
+            </div>
+            <div class="aside-item">
+                <h4>WhatsApp</h4>
+                <img src="img/whatsapp-black_100119.png" alt="Icono de WhatsApp" class="whatsapp-icon">
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 El Castillo de la Esfera – Creado por Estrella Alejandra Hernández López</p>
+        <div class="redes-sociales">
+            <a href="#"><i class="fab fa-facebook-f" title="Facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram" title="Instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok" title="TikTok"></i></a>
+        </div>
+    </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('formulario-contacto');
+        const mensajeDiv = document.getElementById('mensaje-localstorage');
+        const displayDiv = document.getElementById('datos-guardados');
+
+        
+        function obtenerMensajes() {
+            const mensajesStr = localStorage.getItem('mensajesNavidad');
+            try {
+                
+                return mensajesStr ? JSON.parse(mensajesStr) : []; 
+            } catch (e) {
+                console.error("Error al parsear LocalStorage:", e);
+                return [];
+            }
+        }
+
+        
+        function mostrarTodosLosMensajes(mensajes) {
+            if (mensajes && mensajes.length > 0) {
+                let htmlContent = '<p>Se encontraron ' + mensajes.length + ' mensajes guardados:</p>';
+                
+                
+                mensajes.slice().reverse().forEach((datos, indexInverted) => {
+                    htmlContent += `
+                        <div class="mensaje-card-aside"> 
+                            <h4> Asunto: ${datos.asunto}</h4>
+                            <ul>
+                                <li><em>Nombre:</em> ${datos.nombre}</li>
+                                <li><em>Correo:</em> ${datos.correo}</li>
+                                <li><em>Teléfono:</em> ${datos.telefono || 'N/A'}</li>
+                            </ul>
+                            <p class="mensaje-resumen">
+                                <strong> Mensaje:</strong> <em>${datos.mensaje.substring(0, 70)}...</em>
+                            </p>
+                            <p class="fecha-aside">Guardado el: ${datos.fechaGuardado}</p>
+                        </div>
+                    `;
+                });
+                displayDiv.innerHTML = htmlContent;
+            } else {
+                displayDiv.innerHTML = '<p style="color: #C0392B;">Aún no tienes mensajes guardados en LocalStorage.</p>';
+            }
+        }
+
+        
+        function cargarUltimoDatos() {
+            const mensajes = obtenerMensajes();
+            
+            if (mensajes.length > 0) {
+                
+                const ultimoDatos = mensajes[mensajes.length - 1]; 
+                
+                document.getElementById('nombre').value = ultimoDatos.nombre || '';
+                document.getElementById('correo').value = ultimoDatos.correo || '';
+                document.getElementById('telefono').value = ultimoDatos.telefono || '';
+                document.getElementById('asunto').value = ultimoDatos.asunto || '';
+                document.getElementById('mensaje').value = ultimoDatos.mensaje || '';
+                
+                mensajeDiv.innerHTML = 'Tus datos han sido guardados correctamente.';
+            }
+
+            
+            mostrarTodosLosMensajes(mensajes);
+        }
+
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); 
+
+            
+            const nuevoMensaje = {
+                nombre: document.getElementById('nombre').value,
+                correo: document.getElementById('correo').value,
+                telefono: document.getElementById('telefono').value,
+                asunto: document.getElementById('asunto').value,
+                mensaje: document.getElementById('mensaje').value,
+                fechaGuardado: new Date().toLocaleString()
+            };
+
+            
+            const mensajesActuales = obtenerMensajes();
+            mensajesActuales.push(nuevoMensaje);
+            localStorage.setItem('mensajesNavidad', JSON.stringify(mensajesActuales));
+
+            
+            mensajeDiv.textContent = `¡Mensaje guardado! Total: ${mensajesActuales.length}.`;
+            mostrarTodosLosMensajes(mensajesActuales);
+        });
+
+        cargarUltimoDatos();
+    });
+</script>
+</body>
+</html>
